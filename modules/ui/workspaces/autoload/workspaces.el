@@ -170,7 +170,11 @@ Otherwise return t on success, nil otherwise."
         (persp-delete-other-windows))
       (switch-to-buffer (doom-fallback-buffer))
       (setf (persp-window-conf persp)
-            (funcall persp-window-state-get-function (selected-frame))))
+            ;; `persp-window-state-get-function's signature changed in later
+            ;; versions of persp-mode, which added `persp-window-state-get'.
+            (if (fboundp 'persp-window-state-get)
+                (persp-window-state-get (selected-frame))
+              (funcall persp-window-state-get-function (selected-frame)))))
     persp))
 
 ;;;###autoload

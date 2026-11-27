@@ -218,7 +218,9 @@ stored in `persp-save-dir'.")
   (advice-add #'persp-asave-on-exit :around #'+workspaces-autosave-real-buffers-a)
 
   ;; Fix doomemacs/core#1973: visual selection surviving workspace changes
-  (add-hook 'persp-before-deactivate-functions #'deactivate-mark)
+  (add-hook! 'persp-before-deactivate-functions
+    (defun +workspaces-deactivate-mark-h (&rest _)
+      (deactivate-mark t)))
 
   ;; Fix doomemacs/core#1017: stop session persisting broken childframes
   (add-hook 'persp-after-load-state-functions #'doom-kill-childframes-h)
