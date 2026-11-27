@@ -93,6 +93,22 @@ Fixes doomemacs/core#3939: unsortable dired entries on Windows."
     (when (eq (frame-selected-window) window)
       (funcall fn window)))
 
+  ;; HACK: As of Emacs 31, `dired-noselect' returns nil (instead of a buffer)
+  ;;   if `ls' emitted an error, e.g. when given a non-existent file.
+  ;;   `dirvish-dired-noselect-a' doesn't anticipate this and passes the nil
+  ;;   to `with-current-buffer', throwing a cryptic (wrong-type-argument
+  ;;   stringp nil) error. Bail out early instead, so `dired' can display the
+  ;;   *ls error* buffer.
+  ;; REVIEW: Report + PR to latiagertrutis/dirvish
+  ;; REVIEW: Remove when alexluigit/dirvish#377 is merged/resolved.
+  (defadvice! +dired--handle-ls-errors-a (fn orig-fn &rest args)
+    :around #'dirvish-dired-noselect-a
+    (catch '+dired--ls-error
+      (apply fn (lambda (&rest args)
+                  (or (apply orig-fn args)
+                      (throw '+dired--ls-error nil)))
+             args)))
+
   ;; Fixes doomemacs/core#8038. This setting is for folks who expect to be able
   ;; to switch back to dired buffers where the file is opened from.  In other
   ;; cases, don't recycle sessions. We don't want leftover buffers lying around,
