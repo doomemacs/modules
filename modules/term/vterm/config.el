@@ -21,6 +21,10 @@
 
   (map! :map vterm-mode-map
         "C-q"   #'vterm-send-next-key
+        [remap split-window-below] #'+vterm/split-below
+        [remap split-window-right] #'+vterm/split-right
+        [remap evil-window-split]  #'+vterm/split-below
+        [remap evil-window-vsplit] #'+vterm/split-right
         :n "0"  #'+vterm/beginning-of-line
         :n "dd" #'+vterm/delete-line)
 
