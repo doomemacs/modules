@@ -93,6 +93,40 @@ command."
   (interactive)
   (+tmux/cd (doom-project-root)))
 
+(defun +tmux--windmove (dir)
+  (condition-case e
+      (funcall (intern (format "windmove-%s" dir)))
+    (user-error
+     (if (and (getenv "TMUX" (selected-frame))
+              (not (display-graphic-p)))
+         (let ((+tmux-last-command +tmux-last-command))  ; for `+tmux/rerun'
+           (+tmux (format "select-pane -%c" (upcase (aref (symbol-name dir) 0)))))
+       (signal (car e) (cdr e))))))
+
+;;;###autoload
+(defun +tmux/windmove-left ()
+  "Select the window to the left, or the tmux pane there if there is none."
+  (interactive)
+  (+tmux--windmove 'left))
+
+;;;###autoload
+(defun +tmux/windmove-right ()
+  "Select the window to the right, or the tmux pane there if there is none."
+  (interactive)
+  (+tmux--windmove 'right))
+
+;;;###autoload
+(defun +tmux/windmove-up ()
+  "Select the window above, or the tmux pane there if there is none."
+  (interactive)
+  (+tmux--windmove 'up))
+
+;;;###autoload
+(defun +tmux/windmove-down ()
+  "Select the window below, or the tmux pane there if there is none."
+  (interactive)
+  (+tmux--windmove 'down))
+
 
 ;;
 ;; Data functions
