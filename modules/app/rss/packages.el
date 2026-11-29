@@ -1,7 +1,7 @@
 ;; -*- no-byte-compile: t; -*-
 ;;; app/rss/packages.el
 
-(package! elfeed :pin "4c962a423c9f3eef9472555fccecf268f9d380fe")
+(package! elfeed :pin "d76d43699a1348077bada2c4a313f256f8b377c3")
 (when (modulep! +org)
   (package! elfeed-org :pin "34c0b4d758942822e01a5dbe66b236e49a960583"))
 (when (modulep! +youtube)
