@@ -149,6 +149,17 @@
   (interactive)
   (org-return electric-indent-mode))
 
+(defun +org--dwim-at-toc-heading-p (context)
+  "Return non-nil if CONTEXT is a toc-org heading."
+  (and (fboundp 'toc-org-insert-toc)
+       (bound-and-true-p toc-org-toc-org-regexp)
+       (save-excursion
+         (goto-char (org-element-property :begin context))
+         (string-match-p toc-org-toc-org-regexp
+                         (buffer-substring-no-properties
+                          (line-beginning-position)
+                          (line-end-position))))))
+
 ;;;###autoload
 (defun +org/dwim-at-point (&optional arg)
   "Do-what-I-mean at point.
@@ -188,11 +199,10 @@ If on a:
          (cond ((memq (bound-and-true-p org-goto-map)
                       (current-active-maps))
                 (org-goto-ret))
-               ((and (fboundp 'toc-org-insert-toc)
-                     (member "TOC" (org-get-tags)))
+               ((+org--dwim-at-toc-heading-p context)
                 (toc-org-insert-toc)
                 (message "Updating table of contents"))
-               ((string= "ARCHIVE" (car-safe (org-get-tags)))
+               ((member org-archive-tag (org-get-tags))
                 (org-force-cycle-archived))
                ((or (org-element-property :todo-type context)
                     (org-element-property :scheduled context))
@@ -204,8 +214,7 @@ If on a:
          ;; Update any metadata or inline previews in this subtree
          (org-update-checkbox-count)
          (org-update-parent-todo-statistics)
-         (when (and (fboundp 'toc-org-insert-toc)
-                    (member "TOC" (org-get-tags)))
+         (when (+org--dwim-at-toc-heading-p context)
            (toc-org-insert-toc)
            (message "Updating table of contents"))
          (let* ((beg (if (org-before-first-heading-p)
