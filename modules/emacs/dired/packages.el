@@ -3,5 +3,5 @@
 
 (package! dirvish
   :recipe (:host github :repo "latiagertrutis/dirvish")
-  :pin "300b6b2536006aaf5f803775ca93ca5f6ec35de1")
+  :pin "9b9ed2d707c8f672eac51b067add047118aba247")
 (package! diredfl :pin "fe72d2e42ee18bf6228bba9d7086de4098f18a70")

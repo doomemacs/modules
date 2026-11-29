@@ -10,4 +10,4 @@
   ;; The original lives on codeberg.org; which has uptime issues.
   :recipe (:host github :repo "emacsmirror/git-timemachine")
   :pin "d1346a76122595aeeb7ebb292765841c6cfd417b")
-(package! git-modes :pin "f291a4cc4a8b02a25d5cf93b4ab6af29e6f060d9") ; v1.5.0
+(package! git-modes :pin "f8a453725586c8225e47afca4c8cbc2c5585bf33") ; v1.5.0
