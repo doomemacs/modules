@@ -272,7 +272,12 @@ Ugh, such an ugly hack."
     "If you switch workspaces or the src window is recreated..."
     :around #'org-edit-src-exit
     (let* ((window (selected-window))
-           (popup-p (+popup-window-p window)))
+           ;; `org-babel-do-in-edit-buffer' (used for native indentation in
+           ;; src blocks) edits in a buffer that is never displayed, so the
+           ;; selected window is whatever the user was in, which may be an
+           ;; unrelated popup (e.g. an org-mode scratch buffer).
+           (popup-p (and (+popup-window-p window)
+                         (eq (window-buffer window) (current-buffer)))))
       (prog1 (apply fn args)
         (when (and popup-p (window-live-p window))
           (delete-window window))))))
