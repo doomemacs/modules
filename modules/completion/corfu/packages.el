@@ -1,7 +1,7 @@
 ;; -*- no-byte-compile: t; -*-
 ;;; completion/corfu/packages.el
 
-(package! corfu :pin "15fed49c97bf6b2436641714ae15bbd2f3e37b77")
+(package! corfu :pin "af957ae36f7cc9726aa7fe51d37e5d4643e8854a")
 (package! cape :pin "50bc6187daf9af9df1a802fcbbd91fe4b952fc69")
 (when (modulep! +icons)
   (package! nerd-icons-corfu :pin "9b089b31a810328d9b740b35a19eb796eb7a2d8a"))

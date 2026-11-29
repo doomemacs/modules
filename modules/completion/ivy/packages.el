@@ -7,14 +7,12 @@
 (package! counsel)
 
 (package! amx :pin "5b3aa1aae84f4a225cb8d26ab79a32f97693f023")
-;; REVIEW: Frozen because later commits requires projectile >=3.3.0, and
-;;   projectile is slated for removal from Doom core soon.
-(package! counsel-projectile :pin "b7cc7e4e9daca5713ab2021deac2ffd68b389b12" :freeze t)
+(package! counsel-projectile :pin "283352a5bd6d7df9f69974000323123845f894bb")
 (package! ivy-rich :pin "aff9b6bd53e0fdcf350ab83c90e64e651b47dba4")
 (package! wgrep :pin "49f09ab9b706d2312cab1199e1eeb1bcd3f27f6f")
 
 (if (modulep! +prescient)
-    (package! ivy-prescient :pin "ae52777d6b6b856b54c85441c7a713949f1720de")
+    (package! ivy-prescient :pin "a380704dbdd9e18844432561214654d844186d8f")
   (when (modulep! +fuzzy)
     (package! flx :pin "be738f439fa779c5a5def44569202d2d7c6b0547")))
 

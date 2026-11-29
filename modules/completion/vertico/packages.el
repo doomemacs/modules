@@ -1,9 +1,9 @@
 ;; -*- no-byte-compile: t; -*-
 ;;; completion/vertico/packages.el
 
-(package! vertico :pin "c60d80215d19b4b36c0ba49599b6815ed35f2ac1")
+(package! vertico :pin "9ab32eb91b55a07ab5c72d53578f3970a265fe95")
 
-(package! orderless :pin "e271a8ec938929b726331236cf56d1c44571122e")
+(package! orderless :pin "4ca773f20884ce49d142bd9f45da067edb415473")
 
 (package! consult :pin "a64569f377b8bc0f62e1d2ae0f3ee48ba4a7cc1c")
 (package! consult-dir :pin "1497b46d6f48da2d884296a1297e5ace1e050eb5")
@@ -17,7 +17,7 @@
 (package! wgrep :pin "49f09ab9b706d2312cab1199e1eeb1bcd3f27f6f")
 
 (when (modulep! +icons)
-  (package! nerd-icons-completion :pin "f924dd490c8c4c1066fd97a76e0dc31e303fca30"))
+  (package! nerd-icons-completion :pin "a0ac2f84a83cc2fe003d7b265b49fcb6e0e8c1f6"))
 
 (when (modulep! +childframe)
   (package! vertico-posframe
