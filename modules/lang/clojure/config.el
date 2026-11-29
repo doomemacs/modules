@@ -340,7 +340,7 @@
     :references #'cljr-find-usages)
   (map! :map cider-mode-map
         :localleader
-        :desc "refactor" "R" #'hydra-cljr-help-menu/body))
+        :desc "refactor" "R" #'clj-refactor-menu))
 
 
 ;; clojure-lsp already uses clj-kondo under the hood
