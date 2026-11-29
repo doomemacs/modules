@@ -1,7 +1,7 @@
 ;; -*- no-byte-compile: t; -*-
 ;;; editor/evil/packages.el
 
-(package! evil :pin "6a3e1ddd04ac504a016590940d0af2a3361b9efd")
+(package! evil :pin "76e094309f615594ced89afa7b32c2051715b402")
 (package! evil-args :pin "a8151556f63c9d45d0c44c8a7ef9e5a542f3cdc7")
 (package! evil-easymotion :pin "629c894af63336028a61cc93d6465d10837eb82b")
 (package! evil-embrace :pin "3081d37811b6a3dfaaf01d578c7ab7a746c6064d")
@@ -16,7 +16,7 @@
   ;; REVIEW: Don't byte-compile until juliapath/evil-numbers#30 is addressed.
   :recipe (:build (:not compile))
   :pin "616aff9e5cee012954756ed2715209fa90308cdf")
-(package! evil-snipe :pin "16317d7e54313490a0fe8642ed9a1a72498e7ad2")
+(package! evil-snipe :pin "d8148056bbd0e49adc0aa3d220342f77fcbe3569")
 (package! evil-surround :pin "e6548372e8359ee55e67d73ca418314086011f1a")
 (package! evil-textobj-anyblock
   :recipe (:host github
@@ -38,4 +38,4 @@
     (package! neotree)
     (autoload 'neotree-make-executor "neotree" nil nil 'macro))
 
-  (package! evil-collection :pin "3948a7890960d389dffa637203a6760df68b1c1c"))
+  (package! evil-collection :pin "e3f70c513585086ad83e245829e1de8f72f2de26"))

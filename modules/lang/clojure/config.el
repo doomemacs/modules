@@ -191,8 +191,8 @@
 
           ;; Prevent evil-snipe from overriding evil-collection
           (add-hook! 'cider--debug-mode-hook
-                     #'turn-off-evil-snipe-mode
-                     #'turn-off-evil-snipe-override-mode))
+                     #'evil-snipe-turn-off-mode
+                     #'evil-snipe-turn-off-override-mode))
 
       ;; When in cider-debug-mode, override evil keys to not interfere with debug keys
       (add-hook! 'cider--debug-mode-hook
