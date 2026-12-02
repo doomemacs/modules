@@ -3,4 +3,4 @@
 
 (package! dape
   :recipe (:host github :repo "svaante/dape")
-  :pin "1d45904b40bfdbdbe0e29546a13d7859a478f710")
+  :pin "d4c2a119198362103f44a38e864da59d1d56ef16")

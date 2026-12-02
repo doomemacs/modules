@@ -8,7 +8,7 @@
   (package! helm))
 
 ;;
-(package! dumb-jump :pin "cf06b4ccdce6a39346c32f05139f9ee8b77ee229")
+(package! dumb-jump :pin "899181fedb73c08e88fc95aee8804265e714c756")
 (when (modulep! :completion ivy)
   (package! ivy-xref :pin "a82e8e117d2dd62c28b6a3e3d6e4cfb11c0bda38"))
 (when (modulep! :completion helm)

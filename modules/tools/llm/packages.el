@@ -3,7 +3,7 @@
 
 (package! gptel
   :recipe (:nonrecursive t)
-  :pin "e161ababf0cb19654ec9097f06c09c95d4561721")
+  :pin "9fdb9024906797dc650abe00d13305a2bf9bd88d")
 
 (package! gptel-quick
   :recipe (:host github :repo "karthink/gptel-quick")

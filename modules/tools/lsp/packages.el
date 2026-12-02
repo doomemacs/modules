@@ -3,8 +3,8 @@
 
 (if (modulep! +eglot)
     (progn
-      (package! eglot :pin "e21a9a3ed7ecf3280e8adb927d986642f5ce382a")
-      (package! jsonrpc :pin "1a6e75547ea866d525faf1b36bc005702cd4de71")
+      (package! eglot :pin "71b8611f98a0fbace3749108f2b916cedc7357ff")
+      (package! jsonrpc :pin "97c4f01ab692bc335047321c768022d1eab1e492")
       (package! xref :pin "f8a7db5c8e85aa1c4c4fc8afa35ed50afac86f20")  ; needed by eglot
       (package! refactor :pin "0a862099d44b87a394f6d5a08388ce91e28cf4d4")  ; needed by eglot
       (when (modulep! :completion vertico)
@@ -20,7 +20,7 @@
   (eval-and-compile (defvar lsp-use-plists t))
 
   (package! lsp-mode
-    :pin "aebc8755d1cf6667382799e5168a67b6a6289a27"
+    :pin "a8b0978967f1a0f96d8916282bd2351e3045cac0"
     :env `(("LSP_USE_PLISTS" . ,(and lsp-use-plists "1"))))
   (package! lsp-ui :pin "176eca71d1c5498ed6258b5b27d73293ff7cd7ed")
   (when (modulep! :completion ivy)

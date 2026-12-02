@@ -43,25 +43,30 @@
 
   (set-debug-var! 'eglot-events-buffer-config '(:size 2000000 :format full))
 
-  (defadvice! +lsp--defer-server-shutdown-a (fn &optional server)
+  (defadvice! +lsp--defer-server-shutdown-a (fn server)
     "Defer server shutdown for a few seconds.
 This gives the user a chance to open other project files before the server is
 auto-killed (which is a potentially expensive process). It also spares the
 server an expensive restart when its buffer is reverted."
-    :around #'eglot--managed-mode
-    (letf! (defadvice eglot-shutdown (:around (fn server))
-             (if (or (null +lsp-defer-shutdown)
-                     (eq +lsp-defer-shutdown 0))
-                 (prog1 (funcall fn server)
-                   (+lsp-optimization-mode -1))
-               (run-at-time
-                (if (numberp +lsp-defer-shutdown) +lsp-defer-shutdown 3)
-                nil (lambda (server)
-                      (unless (eglot--managed-buffers server)
-                        (prog1 (funcall fn server)
-                          (+lsp-optimization-mode -1))))
-                server)))
-      (funcall fn server))))
+    :around #'eglot--maybe-autoshutdown
+    (if (or (null +lsp-defer-shutdown)
+            (eq +lsp-defer-shutdown 0))
+        (funcall fn server)
+      (run-at-time
+       (if (numberp +lsp-defer-shutdown) +lsp-defer-shutdown 3)
+       nil (lambda ()
+             (unless (eglot--managed-buffers server)
+               (funcall fn server))))))
+
+  ;; HACK: Eglot has no hook for when a server has shut down, but
+  ;;   `eglot--on-shutdown' is what jsonrpc calls once its process is dead,
+  ;;   however it died (autoshutdown, `eglot-shutdown', or a crash).
+  (defadvice! +lsp--disable-optimization-mode-if-no-servers-a (&rest _)
+    "Disable `+lsp-optimization-mode' once the last server is gone."
+    :after #'eglot--on-shutdown
+    (unless (cl-loop for servers being the hash-values of eglot--servers-by-project
+                     thereis servers)
+      (+lsp-optimization-mode -1))))
 
 
 ;; DEPRECATED: Remove when 29 support is dropped
