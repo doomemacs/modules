@@ -15,6 +15,19 @@ If there's no file-level title in the file, return empty string."
         (org-roam-node-file-title node))
       ""))
 
+;;;###autoload (autoload 'org-roam-node-doom-has-filenode-p "lang/org/autoload/contrib-roam" nil t)
+(cl-defmethod org-roam-node-doom-has-filenode-p ((node org-roam-node))
+  "Return non-nil if the file NODE resides in has a file-level node."
+  (if +org-roam--filenode-files
+      (gethash (org-roam-node-file node) +org-roam--filenode-files)
+    (org-roam-db-query
+     [:select [id]
+      :from nodes
+      :where (and (= file $s1)
+                  (= level 0))
+      :limit 1]
+     (org-roam-node-file node))))
+
 ;;;###autoload (autoload 'org-roam-node-doom-hierarchy "lang/org/autoload/contrib-roam" nil t)
 (cl-defmethod org-roam-node-doom-hierarchy ((node org-roam-node))
   "Return hierarchy for NODE, constructed of its file title, OLP and direct title.
@@ -24,16 +37,18 @@ If some elements are missing, they will be stripped out."
         (level     (org-roam-node-level node))
         (filetitle (org-roam-node-doom-filetitle node))
         (separator (propertize org-eldoc-breadcrumb-separator 'face 'shadow)))
-    (cl-case level
-      ;; node is a top-level file
-      (0 filetitle)
-      ;; node is a level 1 heading
-      (1 (concat (propertize filetitle 'face '(shadow italic))
-                 separator title))
-      ;; node is a heading with an arbitrary outline path
-      (t (concat (propertize filetitle 'face '(shadow italic))
-                 separator (propertize (string-join olp separator) 'face '(shadow italic))
-                 separator title)))))
+    (concat
+     ;; Omit the file title if it's empty or the file isn't a node itself
+     (when (and (> level 0)
+                (not (string-empty-p filetitle))
+                (org-roam-node-doom-has-filenode-p node))
+       (concat (propertize filetitle 'face '(shadow italic))
+               separator))
+     ;; node is a heading with an arbitrary outline path
+     (when (> level 1)
+       (concat (propertize (string-join olp separator) 'face '(shadow italic))
+               separator))
+     title)))
 
 ;;;###autoload (autoload 'org-roam-node-doom-subdirs "lang/org/autoload/contrib-roam" nil t)
 (cl-defmethod org-roam-node-doom-subdirs ((node org-roam-node))

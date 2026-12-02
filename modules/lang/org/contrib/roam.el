@@ -13,6 +13,9 @@ closed.")
 It's not recommended to set this to nil in order for other parts
 of org-mode to properly utilize ID links.")
 
+(defvar +org-roam--filenode-files nil
+  "A hash table of files with a file-level node, while reading a node.")
+
 
 ;;
 ;;; Packages
@@ -85,6 +88,18 @@ inserting the link."
                       (if (minibufferp)
                           (window-width)
                         (1- (frame-width)))))
+      (apply fn args)))
+
+  ;; PERF: `org-roam-node-doom-hierarchy' needs to know if a node's file has a
+  ;;   file-level node, which would otherwise cost one (unindexed) query per
+  ;;   candidate. Fetch them all at once instead.
+  (defadvice! +org-roam--cache-filenodes-a (fn &rest args)
+    "Cache which files have file-level nodes while building candidates."
+    :around #'org-roam-node-read--completions
+    (let ((+org-roam--filenode-files (make-hash-table :test #'equal)))
+      (dolist (row (org-roam-db-query
+                    [:select :distinct [file] :from nodes :where (= level 0)]))
+        (puthash (car row) t +org-roam--filenode-files))
       (apply fn args)))
 
   (setq-hook! 'org-roam-find-file-hook
