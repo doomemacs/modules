@@ -1,4 +1,4 @@
 ;; -*- no-byte-compile: t; -*-
 ;;; ui/vc-gutter/packages.el
 
-(package! diff-hl :pin "8dfb5c27ea43b8c7ac1c008bb97090ad4f059285")
+(package! diff-hl :pin "768b8f16943a85e096930ac0b5982ef681fcef30")

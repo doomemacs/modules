@@ -19,9 +19,16 @@ Meant for `doom-change-font-size-hook'."
 ;;;###autoload
 (defun +modeline-update-env-in-all-windows-h (&rest _)
   "Update version strings in all buffers."
+  ;; HACK: `doom-modeline-update-env' won't re-query a buffer that already has
+  ;;   a version, and caches version output by executable path, which doesn't
+  ;;   change when switching environments behind a shim (e.g. pyenv).
+  (when (boundp 'doom-modeline--env-version-cache)
+    (clrhash doom-modeline--env-version-cache)
+    (setq doom-modeline--env-version-cache-order nil))
   (dolist (window (window-list))
     (with-selected-window window
       (when (fboundp 'doom-modeline-update-env)
+        (setq doom-modeline-env--version nil)
         (doom-modeline-update-env))
       (force-mode-line-update))))
 

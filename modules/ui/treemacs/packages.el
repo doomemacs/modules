@@ -13,4 +13,4 @@
   (package! treemacs-persp))
 (when (and (modulep! +lsp)
            (modulep! :tools lsp -eglot))
-  (package! lsp-treemacs :pin "3519ac907ea391e18d9599375b116aeeb6f8a38a"))
+  (package! lsp-treemacs :pin "a3d1596fdf054b89bdbb12941b2bea6b31bb8686"))
