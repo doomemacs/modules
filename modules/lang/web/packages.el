@@ -19,7 +19,7 @@
 (package! sws-mode :pin "1ad7c51f3c6a6ae64550d9510c5e4e8470014375")
 (package! colorful-mode
   :recipe (:host github :repo "DevelopmentCool2449/colorful-mode")
-  :pin "e834189f13c7b8add86fd419b3c243dd9afa90e9")
+  :pin "2f42b8fdfb94f052162a7c5496089077e0e8da1e")
 (when (modulep! :completion ivy)
   (package! counsel-css :pin "8e9c0515fc952452eee786d8ebb43d48ea86c9f8"))
 (when (modulep! :completion helm)

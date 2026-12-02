@@ -42,7 +42,7 @@
                (insert-file-contents "org-loaddefs.el")
                (save-excursion (insert "\n"))
                (insert-file-contents afile))))
-  :pin "930cc9078be5eac066af448017466f51d814926a"  ; release_9.8.12
+  :pin "e24d7f830679bdedc4f00757753f02ae6aca87be"  ; release_9.8.13
   :env `((org--inhibit-version-check . t)))
 (package! org-contrib
   :recipe (:host github
@@ -75,7 +75,7 @@
 (when (modulep! +noter)
   (package! org-noter :pin "525f978cbc9cec3f2c1e23dbc3388c670667cb80"))
 (when (modulep! +pretty)
-  (package! org-modern :pin "d106d02cf045cc968c09989e9c48e0f2b44c574c")
+  (package! org-modern :pin "5cf5879b0c46218cacbfbd68ac78aa84d1a3abf2")
   (package! org-appear :pin "77d23efec5f5c25fc0798364d2b51a3ce3d8d518"))
 (when (modulep! +present)
   (package! centered-window
@@ -124,6 +124,6 @@
 
 ;;; Export
 (when (modulep! +pandoc)
-  (package! ox-pandoc :pin "1caeb56a4be26597319e7288edbc2cabada151b4"))
+  (package! ox-pandoc :pin "b917e864108cb47c5c0124803d316730a98f1128"))
 (when (modulep! :lang rst)
   (package! ox-rst :pin "b73eff187eebac24b457688bfd27f09eff434860"))

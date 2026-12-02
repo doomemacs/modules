@@ -10,4 +10,4 @@
 (when (modulep! +hack)
   (package! hack-mode
     :recipe (:host github :repo "hhvm/hack-mode")
-    :pin "0b117e7f259439e7b5d961ec936d8718a727c13a"))
+    :pin "b17a1de4620767dc94bc1201682d1eedaa41702e"))

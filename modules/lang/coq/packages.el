@@ -2,7 +2,7 @@
 ;;; lang/coq/packages.el
 
 (package! proof-general
-  :pin "80af5c9829168f2229262b63f42cdd12b6797506"
+  :pin "f15e4bf82c596268949f0da16530f031edcefa0e"
   ;; REVIEW: Remove when ProofGeneral/PG#771 is fixed. Also see
   ;;   doomemacs/core#8169.
   :recipe (:build (:not autoloads)))

@@ -14,13 +14,13 @@
 (package! parseedn :pin "6ab98d33ae175f28e4bbf1df874030e1ff7b7add")
 
 ;;; Core packages
-(package! clojure-mode :pin "d864d6f26c8acc576fc7fc343299c240909f27ac")
+(package! clojure-mode :pin "065f8489c0cea7532982c8f0b63f3ed64f1837c0")
 (when (and (modulep! +tree-sitter)
            (treesit-available-p)
            (> emacs-major-version 29))  ; requires 30+
-  (package! clojure-ts-mode :pin "51df988a3874e2f02a64f2d67b6ef97c7fc987b8"))
-(package! clj-refactor :pin "2805bd5f505fdb199a8c5a25fca398ec9c161e5b")
-(package! cider :pin "1f0a1d13f3e879f6b795eecf44ee5df54b23e5b5")
+  (package! clojure-ts-mode :pin "88f3404d702bac7cef7ad995cc10baedea1559d7"))
+(package! clj-refactor :pin "ead38a9757321a3ab6892709dc77dd01f3c3e533")
+(package! cider :pin "ca81045c50637d567c4daa10106a9927f8869355")
 (when (modulep! :checkers syntax -flymake)
   (package! flycheck-clj-kondo :pin "414a3ead1faefb234d658fd8a8ba121c95b71de2"))
 (package! jet :pin "c9a92675efd802f37df5e3eab7858dbbeced6ea4")

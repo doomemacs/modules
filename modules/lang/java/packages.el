@@ -11,5 +11,5 @@
     ;;   enabled (i.e. lsp-treemacs isn't installed). This needs to be tackled
     ;;   upstream, but for now:
     (unless (alist-get 'lsp-treemacs doom-packages)
-      (package! lsp-treemacs :pin "3519ac907ea391e18d9599375b116aeeb6f8a38a"))
+      (package! lsp-treemacs :pin "a3d1596fdf054b89bdbb12941b2bea6b31bb8686"))
     (package! lsp-java :pin "f17a3808ede477d34c0c64c23a558e95bb439710")))

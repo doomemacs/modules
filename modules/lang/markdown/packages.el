@@ -1,7 +1,7 @@
 ;; -*- no-byte-compile: t; -*-
 ;;; lang/markdown/packages.el
 
-(package! markdown-mode :pin "e2e2bc753b4330f85b6ea7e62cd0552e8ea47b76")
+(package! markdown-mode :pin "6a3ba88f18e0b3d4a736e2490d795a9b03967d85")
 (package! markdown-toc :pin "ab4ba86e627ef83b7eec6706d66b81241c96f48c")
 
 ;; Required by `markdown-mode', or it will install it via package.el if it isn't

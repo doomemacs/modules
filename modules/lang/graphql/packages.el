@@ -2,7 +2,7 @@
 ;;; lang/graphql/packages.el
 
 (package! graphql-mode :pin "64b8ba6faf85d0581c500fcd8c6042064e76c935")
-(package! graphql-doc :pin "17755a2466a1acef68eac664093fcd13cd51494a")
+(package! graphql-doc :pin "e680b911affe819857bbb88cd2e5ae2256296ac3")
 (unless (modulep! +lsp)
   (package! company-graphql
     :recipe (:host github :repo "thaenalpha/company-graphql")

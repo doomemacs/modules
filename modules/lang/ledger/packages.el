@@ -1,7 +1,7 @@
 ;; -*- no-byte-compile: t; -*-
 ;;; lang/ledger/packages.el
 
-(package! ledger-mode :pin "9539ff67a9ac491be4b382530bdbba9558379700")
+(package! ledger-mode :pin "59a5030a463b80d9dbe41eb093a7ff695f8a60e5")
 
 (when (modulep! :editor evil)
   (package! evil-ledger :pin "7a9f9f5d39c42fffdba8004f8982642351f2b233"))

@@ -1,7 +1,7 @@
 ;; -*- no-byte-compile: t; -*-
 ;;; lang/zig/packages.el
 
-(package! zig-mode :pin "62bfbaced0222e2bfbc086fa8556adf6b3298476")
+(package! zig-mode :pin "16592be806dc87911efec57be9c840c96298a1a0")
 
 (when (and (modulep! +tree-sitter)
            (treesit-available-p)

@@ -8,7 +8,7 @@
   (when (modulep! +chibi)
     (package! geiser-chibi :pin "52bf07aee6fa2d6e9864c5a4a1f72f15e830d55c"))
   (when (modulep! +chicken)
-    (package! geiser-chicken :pin "74610c900b671dd40c1bd7114c991781e0621102"))
+    (package! geiser-chicken :pin "b019678711ef29a06a049ec7f80598c24cc74a51"))
   (when (modulep! +gambit)
     (package! geiser-gambit :pin "51a5465fe8ff76babb6453bbcc80e494b4b02c35"))
   (when (modulep! +gauche)

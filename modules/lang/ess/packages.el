@@ -6,7 +6,7 @@
 (package! poly-R :pin "fee0b6e99943fa49ca5ba8ae1a97cbed5ed51946")
 (package! quarto-mode :pin "a7b974f7d22ef939eaed8b9919434bcf20b1438f")
 
-(package! polymode :pin "8cb72fa5dcc0d98746c680043dc121edc7621e3a")
+(package! polymode :pin "b313feab15a83e2ab8dfa2be92b3f0481af192ad")
 
 (when (modulep! +stan)
   (package! stan-mode :pin "2bfd1484e1a99f9971b1a8aa1b587cdca411ab55")

@@ -4,7 +4,7 @@
 (package! auctex
   :recipe (:files ("*.el" "*.info" "dir"
                    "doc" "etc" "images" "latex" "style"))
-  :pin "8b2e42b420773e18ef875d81f5d403eafa8c3921")
+  :pin "4749c18dadabded4db2a994c1481e122fb98fac9")
 (package! adaptive-wrap :pin "6b9ffc18cdb1d3d18e2b9c3568bfb651f0ad517f")
 (package! auctex-cont-latexmk :pin "bcf988636fdc6b7b214b990ae62f27a560c0b1bc")
 (when (modulep! :editor evil +everywhere)

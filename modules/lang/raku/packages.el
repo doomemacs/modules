@@ -1,7 +1,7 @@
 ;; -*- no-byte-compile: t; -*-
 ;;; lang/raku/packages.el
 
-(package! raku-mode :pin "d06baaa2e881470dddb97193713f9f0a278942ad")
+(package! raku-mode :pin "4e6d5625bfc3ab2e09d3019ecaf3bfa59e4cc4e8")
 
 (when (modulep! :checkers syntax -flymake)
   (package! flycheck-raku

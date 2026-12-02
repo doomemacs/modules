@@ -13,4 +13,4 @@
 (when (and (modulep! +tree-sitter)
            (treesit-available-p)
            (version<= "30.2" emacs-version))
-  (package! lisp-ts-mode :pin "0a318b9ef97cc22d7827ad94d788104ad04e447b"))
+  (package! lisp-ts-mode :pin "687cf1cc2a00d164e6993edb81f169a6de813819"))
