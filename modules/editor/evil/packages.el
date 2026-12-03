@@ -16,7 +16,7 @@
   ;; REVIEW: Don't byte-compile until juliapath/evil-numbers#30 is addressed.
   :recipe (:build (:not compile))
   :pin "616aff9e5cee012954756ed2715209fa90308cdf")
-(package! evil-snipe :pin "d8148056bbd0e49adc0aa3d220342f77fcbe3569")
+(package! evil-snipe :pin "ca8ff482f5a991c0bc3f56fea2b713ed030a4430")
 (package! evil-surround :pin "e6548372e8359ee55e67d73ca418314086011f1a")
 (package! evil-textobj-anyblock
   :recipe (:host github
