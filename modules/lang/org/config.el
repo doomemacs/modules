@@ -462,9 +462,7 @@ relative to `org-directory', unless it is an absolute path."
     :config
     (unless org-attach-id-dir
       ;; Centralized attachments directory by default
-      (setq-default org-attach-id-dir (expand-file-name ".attach/" org-directory)))
-    (after! projectile
-      (add-to-list 'projectile-globally-ignored-directories org-attach-id-dir)))
+      (setq-default org-attach-id-dir (expand-file-name ".attach/" org-directory))))
 
   ;; Add inline image previews for attachment links
   (org-link-set-parameters "attachment" :preview #'+org-link-preview-attachment-fn))
