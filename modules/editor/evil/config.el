@@ -317,6 +317,25 @@ don't offer any/enough real value to users.")
       (when (and back forward)
         (evil-collection-define-key state map-sym [C-i] forward))))
 
+  ;; HACK: In REPLs (comint, eshell, sly, etc), evil-collection binds C-p and
+  ;;   C-n in normal state to history navigation, which shadows
+  ;;   `evil-paste-pop' and `evil-paste-pop-next'. This hides those keybinds
+  ;;   directly after a paste, so they fall through to evil's.
+  (defadvice! +evil-collection-preserve-paste-pop-a (args)
+    :filter-args #'evil-collection-bind
+    (cons (car args)
+          (cl-loop for (id cmd) on (cdr args) by #'cddr
+                   if (memq id '(history-previous history-next))
+                   nconc (list id `(menu-item
+                                    "" ,cmd :filter
+                                    ,(lambda (cmd)
+                                       (unless (memq last-command
+                                                     '(evil-paste-after
+                                                       evil-paste-before
+                                                       evil-visual-paste))
+                                         cmd))))
+                   else nconc (list id cmd))))
+
   (defadvice! +evil-collection-disable-blacklist-a (fn)
     :around #'evil-collection-vterm-toggle-send-escape  ; allow binding to ESC
     (dlet (evil-collection-key-blacklist)
