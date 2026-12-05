@@ -8,7 +8,7 @@
 This module adds support for the Rust language and integration for its tools,
 e.g. ~cargo~.
 
-- Code completion ([[pkg:racer]] or an LSP server)
+- Code completion (via [[pkg:lsp-mode]] or [[pkg:eglot]])
 - Syntax checking ([[pkg:flycheck]])
 - LSP support (for rust-analyzer and rls) ([[pkg:rustic]])
 - Snippets
