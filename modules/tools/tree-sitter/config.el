@@ -258,7 +258,8 @@
                  (gowork :url "https://github.com/omertuc/tree-sitter-go-work"
                          :commit "949a8a470559543857a62102c84700d291fc984c")
                  (gpr :url "https://github.com/brownts/tree-sitter-gpr")
-                 (haskell :url "https://github.com/tree-sitter/tree-sitter-haskell")
+                 (haskell :url "https://github.com/tree-sitter/tree-sitter-haskell"
+                          :rev "v0.23.2")
                  (heex :url "https://github.com/phoenixframework/tree-sitter-heex"
                        :commit "b5a7cb5f74dc695a9ff5f04919f872ebc7a895e9")
                  (html :url "https://github.com/tree-sitter/tree-sitter-html"
