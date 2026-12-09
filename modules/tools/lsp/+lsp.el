@@ -62,6 +62,7 @@ Can be a list of backends; accepts any value `company-backends' accepts.")
         t)))
 
   (set-popup-rule! "^\\*lsp-\\(help\\|install\\)" :size 0.3 :quit t :select t)
+  (set-popup-rule! "^\\*lsp-message\\*" :size #'+popup-shrink-to-fit :quit nil :ttl 0)
   (set-lookup-handlers! 'lsp-mode
     :definition #'+lsp-lookup-definition-handler
     :references #'+lsp-lookup-references-handler
