@@ -221,8 +221,7 @@ FUNCTION
     ;; relayed through the modeline. Use `message' instead.
     (setq ghub-graphql-message-progress t))
   :config
-  ;; All forge list modes are derived from `forge-topic-list-mode'
-  (map! :map forge-topic-list-mode-map :n "q" #'kill-current-buffer)
+  (map! :map forge-topics-mode-map :n "q" #'kill-current-buffer)
   (when (not forge-add-default-bindings)
     (map! :map magit-mode-map [remap magit-browse-thing] #'forge-browse
           :map magit-remote-section-map [remap magit-browse-thing] #'forge-browse-remote
