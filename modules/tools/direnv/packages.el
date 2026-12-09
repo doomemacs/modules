@@ -1,4 +1,4 @@
 ;; -*- no-byte-compile: t; -*-
 ;;; tools/direnv/packages.el
 
-(package! envrc :pin "be2df83609057740a19722c693eaf61a2df8d97a")
+(package! envrc :pin "8c12cccbf4b2647db7b339157ca40e006486f6ab")
