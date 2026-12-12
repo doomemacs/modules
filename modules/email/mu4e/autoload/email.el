@@ -237,15 +237,23 @@ is tomorrow.  With two prefixes, select the deadline."
               (org-insert-todo-heading 1)        ; insert a todo heading
               (when (= (org-outline-level) lev)  ; demote if necessary
                 (org-do-demote))
-              ;; insert message and add deadline
+              ;; insert message and add deadline.  mu4e omits :name for
+              ;; contacts without a display name and :subject for messages
+              ;; without a Subject header; `truncate-string-to-width' would
+              ;; error with (stringp nil) on those, so fall back.
               (insert (concat " Respond to "
                               "[[mu4e:msgid:"
                               (plist-get msg :message-id) "]["
                               (truncate-string-to-width
-                               (plist-get from :name) 25 nil nil t)
+                               (or (plist-get from :name)
+                                   (plist-get from :email)
+                                   "unknown")
+                               25 nil nil t)
                               " - "
                               (truncate-string-to-width
-                               (plist-get msg :subject) 40 nil nil t)
+                               (or (plist-get msg :subject)
+                                   "")
+                               40 nil nil t)
                               "]] "))
               (org-deadline nil
                             (cond ((= arg 1) (format-time-string "%Y-%m-%d"))
@@ -266,7 +274,7 @@ is tomorrow.  With two prefixes, select the deadline."
       ;;        (mu4e-headers-mark-for-refile)))
       (message "Refiled \"%s\" and added to the agenda for %s"
                (truncate-string-to-width
-                (plist-get msg :subject) 40 nil nil t)
+                (or (plist-get msg :subject) "") 40 nil nil t)
                (cond ((= arg 1) "today")
                      ((= arg 4) "tomorrow")
                      (t         "later"))))))
