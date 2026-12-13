@@ -22,7 +22,7 @@
    '((tramp-direct-async-process . t)))
 
   (connection-local-set-profiles
-   `(:application tramp :protocol "scp")
+   '(:application tramp)
    'remote-direct-async-process))
 
 (after! tramp-sh
