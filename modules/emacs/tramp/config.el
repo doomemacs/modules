@@ -12,7 +12,17 @@
     ;; On windows pscp/scp > ssh, everywhere else ssh is better. sshx is even
     ;; better but only with known, pubkey-authed hosts.
     ;; REVIEW: Test this >5 year old assumption again.
-    (setq tramp-default-method "ssh")))
+    (setq tramp-default-method "ssh"))
+
+  ;; PERF: Disable OpenSSH 9.5+ keystroke chaff (~25 ms/RPC) on TRAMP PTYs.
+  (let ((option "ObscureKeystrokeTiming=no"))
+    (when (eql 0 (tramp-call-process nil "ssh" nil nil nil           ; no-op if ssh is missing or <9.5
+                                     "-G" "-F" null-device           ; skip ~/.ssh/config (no Match exec)
+                                     "-o" option "0.0.0.1"))         ; probe without connecting
+      (dolist (method tramp-methods)
+        (when-let* (((member '(tramp-login-program "ssh") method))   ; cover ssh, sshx, scp, scpx, rsync, sshfs
+                    (args (assq 'tramp-login-args method)))
+          (cl-pushnew (list "-o" option) (cadr args) :test #'equal)))))) ; idempotent across reloads
 
 
 ;; See https://coredumped.dev/2025/06/18/making-tramp-go-brrrr.
