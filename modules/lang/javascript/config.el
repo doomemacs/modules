@@ -39,7 +39,7 @@
         "MarionetteJS" "MomentJS" "NodeJS" "PrototypeJS" "React" "RequireJS"
         "SailsJS" "UnderscoreJS" "VueJS" "ZeptoJS")
     (set-docsets! mode :add "TypeScript" "AngularTS")
-    (set-electric! mode :chars '(?\} ?\)) :words '("||" "&&"))))
+    (set-electric! mode :words '("||" "&&"))))
 
 
 (use-package! js
