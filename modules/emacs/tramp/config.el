@@ -25,6 +25,16 @@
    `(:application tramp :protocol "scp")
    'remote-direct-async-process))
 
+(after! tramp-sh
+  ;; HACK: Emacs 30.2's TRAMP 2.7.4-pre still calls the old helper for direct
+  ;;   processes, silently omitting the main connection's ControlPath.
+  (when (and (version< tramp-version "2.8")
+             (not (fboundp 'tramp-ssh-controlmaster-options)))
+    (defadvice! +tramp--share-direct-async-ssh-a (fn &rest args)
+      :around #'tramp-handle-make-process
+      (letf! ((#'tramp-ssh-controlmaster-options #'tramp-ssh-or-plink-options)) ; renamed in tramp-sh.el
+        (apply fn args)))))
+
 
 ;;;###package lsp-mode
 ;; HACK: lsp-mode over TRAMP doesn't work with direct async, so force it off for
