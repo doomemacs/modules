@@ -33,7 +33,39 @@
     (defadvice! +tramp--share-direct-async-ssh-a (fn &rest args)
       :around #'tramp-handle-make-process
       (letf! ((#'tramp-ssh-controlmaster-options #'tramp-ssh-or-plink-options)) ; renamed in tramp-sh.el
-        (apply fn args)))))
+        (apply fn args))))
+
+  ;; Only TRAMP's regular login can answer interactive password prompts, so fall
+  ;; back from direct async when a fresh SSH login would need one.
+  (defadvice! +tramp--remember-password-prompt-a (proc _vec)
+    :before '(tramp-action-password tramp-action-otp-password)
+    (process-put proc '+tramp-password-prompt t)) ; includes cached passwords
+
+  (defun +tramp--ssh-master-p (v proc)
+    ;; Check the local socket once per connection, including ~/.ssh/config.
+    (with-tramp-connection-property proc
+        (if tramp-use-connection-share "doom-ssh-master" "doom-user-ssh-master") ; key per share mode
+      (let* ((tmp (tramp-get-connection-property proc "temp-file"))
+             (options (format-spec (or (tramp-ssh-or-plink-options v) "")
+                                   `((?t . ,tmp))))
+             (args (tramp-expand-args v 'tramp-login-args nil
+                                      ?h (tramp-file-name-host v)
+                                      ?u (or (tramp-file-name-user v) "")
+                                      ?p (or (tramp-file-name-port v) "")
+                                      ?c options ?w "")))
+        (zerop (apply #'tramp-call-process v "ssh" nil nil nil
+                      "-O" "check" "-oProxyCommand=false" ; never open a new connection
+                      (mapcan #'split-string args))))))
+
+  (defadvice! +tramp--direct-async-ssh-p-a (&rest _)
+    :after-while #'tramp-direct-async-process-p ; preserve TRAMP exclusions and user nil overrides
+    (let ((v (tramp-dissect-file-name default-directory)))
+      (or (not (member (tramp-file-name-method v) '("ssh" "scp" "rsync"))) ; non-SSH methods stay direct
+          (let ((proc (tramp-get-process v)))
+            (and (tramp-get-connection-property proc "connected") ; don't guess on first login
+                 (or (not (process-get proc '+tramp-password-prompt)) ; e.g. pubkey
+                     (and (not (eq tramp-use-connection-share 'suppress))
+                          (+tramp--ssh-master-p v proc)))))))))
 
 
 ;;;###package lsp-mode
