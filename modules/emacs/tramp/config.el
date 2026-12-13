@@ -59,6 +59,21 @@
   (remove-hook 'compilation-mode-hook #'tramp-compile-disable-ssh-controlmaster-options))
 
 
+;; PERF: Replace 0-timeout busy-spin in `tramp-wait-for-regexp' with 50 ms waits.
+(defvar tramp-dont-suspend-timers)
+(defadvice! +tramp--wait-for-regexp-a (fn proc timeout regexp)
+  :around #'tramp-wait-for-regexp
+  (letf! ((tramp-dont-suspend-timers t)                     ; keep with-timeout clocks ticking
+          (timer-list (copy-sequence with-timeout-timers))  ; suspend other timers to avoid reentrant locks
+          (timer-idle-list nil)
+          (defadvice #'accept-process-output :filter-args
+            (lambda (args)
+              (if (and (eq (car args) proc)           ; leave shared-socket peer drains non-blocking
+                       (equal (cdr args) '(0 nil t))) ; match only TRAMP's hardcoded 0-timeout poll
+                  (list proc 0.05 nil t)              ; block up to 50 ms (wakes immediately on data/C-g)
+                args))))
+    (funcall fn proc timeout regexp)))
+
 ;;
 ;;; Memoization
 
