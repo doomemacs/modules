@@ -166,7 +166,7 @@ directives. By default, this only recognizes C directives."
       (defun +evil-display-vimlike-save-message-h ()
         "Shorter, vim-esque save messages."
         (message "\"%s\" %dL, %dC written"
-                 (if buffer-file-name
+                 (if (and buffer-file-name (not (file-remote-p buffer-file-name)))
                      (file-relative-name (file-truename buffer-file-name) (doom-project-root))
                    (buffer-name))
                  (count-lines (point-min) (point-max))
