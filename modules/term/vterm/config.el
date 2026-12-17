@@ -32,6 +32,19 @@
   ;; spawn another if want one.
   (setq vterm-kill-buffer-on-exit t)
 
+  ;; HACK: persp-mode's `kill-buffer-query-functions' entry won't kill a buffer
+  ;;   that belongs to more than one workspace; it only removes it from the
+  ;;   current one, so a dead vterm shared between workspaces lingers forever.
+  ;;   This runs before vterm's own kill-on-exit, which then finds the buffer
+  ;;   already gone.
+  (add-hook! 'vterm-exit-functions
+    (defun +vterm-kill-buffer-on-exit-h (buffer _event)
+      (when (and vterm-kill-buffer-on-exit (buffer-live-p buffer))
+        (let ((kill-buffer-query-functions
+               (remq 'persp-kill-buffer-query-function
+                     kill-buffer-query-functions)))
+          (kill-buffer buffer)))))
+
   ;; 5000 lines of scrollback, instead of 1000
   (setq vterm-max-scrollback 5000)
 
