@@ -116,6 +116,11 @@ directives. By default, this only recognizes C directives."
   ;; before evil performs its next cursor refresh.
   (add-hook! '(doom-load-theme-hook doom-after-modules-config-hook) :depth -100
     (defun +evil-update-cursor-color-h ()
+      ;; HACK: Enabling a theme enables the `user' theme too, so by now
+      ;;   `enable-theme-functions' has already run once. If that selected a
+      ;;   window, evil has set this face back to the previous theme's color.
+      (when (get 'cursor 'theme-face)
+        (face-spec-recalc 'cursor (selected-frame)))
       ;; Use a flashy color for emacs state.
       (put 'cursor 'evil-emacs-color  (face-foreground 'warning))
       (put 'cursor 'evil-normal-color (face-background 'cursor))))
